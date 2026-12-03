@@ -92,8 +92,8 @@ export function BranchFilter({ branches, value, onChange, disabled = false }: { 
   </div>
 }
 
-export function SelectField({ label, value, onChange, options, disabled = false }: { label: string; value: string; onChange: (value: string) => void; options: { value: string; label: string }[]; disabled?: boolean }) {
-  return <label className="field"><span>{label}</span><select className="input" value={value} onChange={e => onChange(e.target.value)} disabled={disabled}>{options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
+export function SelectField({ label, hint, value, onChange, options, disabled = false }: { label: string; hint?: string; value: string; onChange: (value: string) => void; options: { value: string; label: string }[]; disabled?: boolean }) {
+  return <label className="field"><span>{label}{hint && <> <small>({hint})</small></>}</span><select className="input" value={value} onChange={e => onChange(e.target.value)} disabled={disabled}>{options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
 }
 
 export function Pagination({ label, page, hasMore, busy = false, summary, previousLabel = '이전', nextLabel = '다음', onChange }: { label: string; page: number; hasMore: boolean; busy?: boolean; summary?: ReactNode; previousLabel?: string; nextLabel?: string; onChange: (page: number) => void }) {

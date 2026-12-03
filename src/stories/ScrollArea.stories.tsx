@@ -10,6 +10,7 @@ export const EdgeFade: Story = { render: () => <ScrollArea style={{ height: 220,
   const area = canvasElement.querySelector<HTMLElement>('[data-testid=area]')!
   await waitFor(() => expect(area.hasAttribute('data-more-below')).toBe(true))
   await expect(area.hasAttribute('data-more-above')).toBe(false)
+  await expect(area.tabIndex).toBe(0)
   area.scrollTop = area.scrollHeight
   await waitFor(() => expect(area.hasAttribute('data-more-below')).toBe(false))
   await expect(area.hasAttribute('data-more-above')).toBe(true)
@@ -17,4 +18,5 @@ export const EdgeFade: Story = { render: () => <ScrollArea style={{ height: 220,
 export const ShortContent: Story = { render: () => <ScrollArea style={{ height: 220, width: 240 }} data-testid="area">{rows.slice(0, 3)}</ScrollArea>, play: async ({ canvasElement }) => {
   const area = canvasElement.querySelector<HTMLElement>('[data-testid=area]')!
   await expect(area.hasAttribute('data-more-below')).toBe(false)
+  await expect(area.hasAttribute('tabindex')).toBe(false)
 } }

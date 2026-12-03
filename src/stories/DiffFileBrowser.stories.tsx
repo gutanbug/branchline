@@ -37,3 +37,15 @@ export const Expanded: Story = {
   },
 }
 export const Narrow: Story = { ...Expanded, decorators: [Story => <div style={{ width: 280 }}><Story /></div>], play: undefined }
+export const SingleFileExpanded: Story = {
+  args: { value: `commit ${'a'.repeat(40)}\nAuthor:     Review Developer <review@example.invalid>\nAuthorDate: 2026-12-03T10:00:00+09:00\nCommit:     Review Developer <review@example.invalid>\nCommitDate: 2026-12-03T10:00:00+09:00\n\n    단일 파일 커밋\n\ndiff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-old\n+README.md updated` },
+  render: args => <InspectorPanel title="커밋 상세">{expanded => <DiffFileBrowser {...args} preview={expanded} />}</InspectorPanel>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: '커밋 상세 크게 보기' }))
+    const dialog = within(canvas.getByRole('dialog'))
+    await expect(dialog.getByRole('heading', { name: '단일 파일 커밋' })).toBeVisible()
+    await expect(dialog.getByText('README.md updated')).toBeVisible()
+    await expect(dialog.queryByRole('button', { name: '← 변경 파일 목록' })).toBeNull()
+  },
+}

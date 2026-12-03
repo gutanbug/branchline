@@ -45,7 +45,7 @@ export async function checkProductQuality(app, page, repository, accessibility) 
   // No real Agent session or paid call is used.
   await app.evaluate(({ ipcMain }) => {
     let enabled = true
-    const agents = () => [{ id: 'codex', name: 'Codex', enabled, path: '/fixture/codex', version: 'fixture', error: null, quotaSupport: 'fixture' }]
+    const agents = () => [{ id: 'codex', name: 'Codex', enabled, path: '/fixture/codex', version: 'fixture', error: null, quotaSupport: 'fixture' }, { id: 'gemini', name: 'Gemini CLI', enabled: false, path: null, version: null, error: null, quotaSupport: 'unavailable' }]
     for (const name of ['agents', 'setAgent', 'usage']) ipcMain.removeHandler(`branchline:${name}`)
     ipcMain.handle('branchline:agents', () => ({ ok: true, value: agents() }))
     ipcMain.handle('branchline:setAgent', (_event, _id, value) => { enabled = value; return { ok: true, value: agents() } })
@@ -58,6 +58,7 @@ export async function checkProductQuality(app, page, repository, accessibility) 
   await page.getByRole('button', { name: 'Codex 사용 중지', exact: true }).click()
   await page.getByRole('button', { name: 'Codex 사용하기', exact: true }).click()
   assert.equal(await page.getByText('남음 60% · 사용 40%', { exact: true }).count(), 0, 'Re-enabling cannot resurrect an old account quota')
+  assert.equal(await page.getByRole('button', { name: 'Gemini CLI 사용하기', exact: true }).isDisabled(), true, 'Agents without an executable cannot be enabled')
   await page.getByRole('button', { name: /^한글 project feature\/test/ }).click()
   await page.getByRole('button', { name: /^내 변경 사항 \d+$/ }).click()
   await page.getByRole('button', { name: 'saved.txt', exact: false }).first().click()

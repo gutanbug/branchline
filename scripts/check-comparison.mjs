@@ -37,8 +37,8 @@ export async function checkComparison(app, page, root, accessibility) {
   await page.getByRole('button', { name: /^comparison-flow main/ }).waitFor()
   await page.getByRole('button', { name: '브랜치 비교', exact: true }).click()
   const compare = page.getByRole('region', { name: '브랜치 비교 작업', exact: true })
-  await compare.getByRole('combobox', { name: '가져올 브랜치', exact: true }).selectOption('refs/heads/feature/review')
-  await compare.getByRole('combobox', { name: '반영할 브랜치', exact: true }).selectOption('refs/heads/main')
+  await compare.getByRole('combobox', { name: '가져올 브랜치 (비교)', exact: true }).selectOption('refs/heads/feature/review')
+  await compare.getByRole('combobox', { name: '반영할 브랜치 (기준)', exact: true }).selectOption('refs/heads/main')
   const from = compare.getByRole('region', { name: '가져올 브랜치 그래프', exact: true }), to = compare.getByRole('region', { name: '반영할 브랜치 그래프', exact: true })
   await from.locator(`svg[data-sha="${source}"]`).waitFor(); await to.locator(`svg[data-sha="${target}"]`).waitFor()
   assert.equal(await from.locator(`svg[data-sha="${target}"]`).count(), 0)
@@ -86,7 +86,7 @@ export async function checkComparison(app, page, root, accessibility) {
   assert.equal((await git.state(cwd)).branch, 'main')
   await compare.getByRole('button', { name: '가져올 브랜치와 반영할 브랜치 교환' }).click()
   await from.locator('.bl-graph-row').first().waitFor()
-  assert.equal(await compare.getByRole('combobox', { name: '가져올 브랜치', exact: true }).inputValue(), 'refs/heads/main')
+  assert.equal(await compare.getByRole('combobox', { name: '가져올 브랜치 (비교)', exact: true }).inputValue(), 'refs/heads/main')
   assert.equal(await compare.getByRole('button', { name: '현재 브랜치에 Merge…', exact: true }).isEnabled(), false)
   await compare.getByRole('button', { name: '반영할 브랜치 체크아웃', exact: true }).waitFor()
   await page.setViewportSize({ width: 760, height: 580 })
@@ -131,7 +131,7 @@ async function checkLinkedScroll(page, compare, common) {
     const peer = right.querySelector(`.bl-graph-row[data-sha="${sha}"]`)
     return peer && (!expected || sha === expected) && sha !== previous && Math.abs(center(left, row) - center(right, peer)) < 2 && sha
   }, { expected, previous }, { timeout: 8000 })).jsonValue()
-  const target = compare.getByRole('combobox', { name: '반영할 브랜치', exact: true })
+  const target = compare.getByRole('combobox', { name: '반영할 브랜치 (기준)', exact: true })
   await target.selectOption('refs/heads/long-target')
   await compare.getByText('이쪽에만 150개', { exact: true }).waitFor()
   await centeredMatch(common)
@@ -276,8 +276,8 @@ async function checkFirstReview(app, page, root) {
   assert.equal((await git.git(bare, ['rev-parse', 'refs/heads/feature/first'])).trim(), head)
 
   const compare = page.getByRole('region', { name: '브랜치 비교 작업' })
-  assert.equal(await compare.getByRole('combobox', { name: '가져올 브랜치', exact: true }).inputValue(), 'refs/heads/feature/first')
-  assert.equal(await compare.getByRole('combobox', { name: '반영할 브랜치', exact: true }).inputValue(), 'refs/heads/main')
+  assert.equal(await compare.getByRole('combobox', { name: '가져올 브랜치 (비교)', exact: true }).inputValue(), 'refs/heads/feature/first')
+  assert.equal(await compare.getByRole('combobox', { name: '반영할 브랜치 (기준)', exact: true }).inputValue(), 'refs/heads/main')
   for (const [account, action] of [['gitlab', 'MR 만들기'], ['github', 'PR 만들기']]) {
     if (account === 'github') {
       await compare.getByLabel('PR/MR 작성 계정').selectOption(account)
