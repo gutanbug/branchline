@@ -112,10 +112,12 @@ export const LongRefBadges: Story = {
     const branch = row.querySelector('.bl-graph-refs .branch-tag')!.getBoundingClientRect()
     const count = row.querySelector('.bl-graph-refs .bl-graph-ref-overflow')!.getBoundingClientRect()
     await expect(branch.right).toBeLessThanOrEqual(count.left)
-    await expect(branch.height).toBeGreaterThan(30)
+    // Long names stay on one line with an ellipsis; the full name is in the title.
+    await expect(branch.height).toBeLessThan(30)
     const badge = row.querySelector<HTMLElement>('.bl-graph-refs .branch-tag')!
     await expect(badge.scrollHeight).toBe(badge.clientHeight)
-    await expect(badge.scrollWidth).toBe(badge.clientWidth)
+    await expect(getComputedStyle(badge).textOverflow).toBe('ellipsis')
+    await expect(badge.closest('.bl-graph-ref-name')).toHaveAttribute('title', 'origin/fix/CMPTEAM-5559_resolveMergeConflict_매우긴브랜치이름')
     await waitFor(() => expect(row.querySelector('svg')!.getBoundingClientRect().height).toBe(row.getBoundingClientRect().height))
     const node = row.querySelector('[data-node]')!.getBoundingClientRect()
     await expect(node.width).toBeCloseTo(node.height, 1)
@@ -133,7 +135,8 @@ export const LongRefNarrow: Story = {
     const badge = scroller.querySelector<HTMLElement>('.bl-graph-inline-refs .branch-tag')!
     await expect(badge).toBeVisible()
     await expect(badge.scrollHeight).toBe(badge.clientHeight)
-    await expect(badge.scrollWidth).toBe(badge.clientWidth)
+    await expect(badge.getBoundingClientRect().right).toBeLessThanOrEqual(scroller.getBoundingClientRect().right)
+    await expect(badge.closest('.bl-graph-ref-name')).toHaveAttribute('title', 'origin/fix/CMPTEAM-5559_resolveMergeConflict_매우긴브랜치이름')
     await expect(scroller.scrollWidth).toBe(scroller.clientWidth)
     const row = badge.closest('.bl-graph-row')!
     await waitFor(() => expect(row.querySelector('svg')!.getBoundingClientRect().height).toBe(row.getBoundingClientRect().height))

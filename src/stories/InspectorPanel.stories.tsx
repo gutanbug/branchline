@@ -10,9 +10,15 @@ export const Loading: Story = { args: { children: <Notice>커밋을 읽고 있�
 export const Error: Story = { args: { children: <Notice tone="error">커밋을 읽지 못했습니다. 저장소 상태를 새로고침하세요.</Notice> } }
 
 export const Escape: Story = { play: async ({ canvasElement, args }) => {
+  // A focused icon button shows its tooltip; the first Esc dismisses only the tooltip.
   within(canvasElement).getByRole('button', { name: '커밋 상세 닫기' }).focus()
   await userEvent.keyboard('{Escape}')
-  await expect(args.onClose).toHaveBeenCalled()
+  await expect(args.onClose).not.toHaveBeenCalled()
+  await userEvent.keyboard('{Escape}')
+  await expect(args.onClose).toHaveBeenCalledTimes(1)
+  within(canvasElement).getByRole('region', { name: '커밋 상세 본문' }).focus()
+  await userEvent.keyboard('{Escape}')
+  await expect(args.onClose).toHaveBeenCalledTimes(2)
 } }
 
 export const ExpandAndReturn: Story = { play: async ({ canvasElement }) => {

@@ -22,8 +22,8 @@ export const SearchTreeResize: Story = { play: async ({ canvasElement }) => {
   await userEvent.keyboard('{Home}{ArrowUp}'); await expect(handle).toHaveAttribute('aria-valuenow', '160')
 } }
 export const Empty: Story = { args: { paths: [] } }
-export const SingleFile: Story = { args: { paths: ['README.md'] }, play: async ({ canvasElement }) => {
+export const SingleFile: Story = { args: { paths: ['README.md'], renderFile: () => <FileChangeRow path="README.md" status="M" selected={false} staged={false} disabled={false} onToggle={() => {}} onSelect={() => {}} /> }, play: async ({ canvasElement }) => {
   const canvas = within(canvasElement)
   await expect(canvas.queryByRole('textbox', { name: '작업 파일 검색' })).toBeNull()
-  await expect(canvas.getByText('README.md', { exact: true })).toBeVisible()
+  await expect(canvas.getByRole('button', { name: '수정 README.md' })).toBeVisible()
 } }
