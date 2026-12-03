@@ -10,3 +10,4 @@ function Example() { const [value, setValue] = useState('origin'); return <Selec
 export const Default: Story = { render: () => <Example />, play: async ({ canvasElement }) => { const select = within(canvasElement).getByRole('combobox', { name: '원격 저장소' }); await userEvent.selectOptions(select, 'upstream'); await expect(select).toHaveValue('upstream') } }
 export const Disabled: Story = { args: { disabled: true } }
 export const Empty: Story = { args: { value: '', options: [{ value: '', label: '등록된 원격 없음' }], disabled: true } }
+export const WithHint: Story = { args: { label: '가져올 브랜치', hint: '비교' }, play: async ({ canvasElement }) => { await expect(within(canvasElement).getByRole('combobox', { name: '가져올 브랜치 (비교)' })).toBeVisible() } }

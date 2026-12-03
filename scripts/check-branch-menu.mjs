@@ -87,8 +87,8 @@ export async function checkBranchMenu(app, page, root, accessibility) {
   await choose('브랜치 이름 복사'); await page.getByText('브랜치 이름을 복사했습니다.', { exact: true }).waitFor(); assert.equal(await app.evaluate(({ clipboard }) => clipboard.branchMenuValue), 'feature/review')
   await open('feature/review'); await choose('커밋 SHA 복사'); await page.getByText('커밋 SHA를 복사했습니다.', { exact: true }).waitFor(); assert.equal(await app.evaluate(({ clipboard }) => clipboard.branchMenuValue), feature)
   await open('feature/review'); await choose('현재 브랜치와 비교')
-  assert.equal(await page.getByRole('combobox', { name: '가져올 브랜치', exact: true }).inputValue(), 'refs/heads/feature/review')
-  assert.equal(await page.getByRole('combobox', { name: '반영할 브랜치', exact: true }).inputValue(), 'refs/heads/main')
+  assert.equal(await page.getByRole('combobox', { name: '가져올 브랜치 (비교)', exact: true }).inputValue(), 'refs/heads/feature/review')
+  assert.equal(await page.getByRole('combobox', { name: '반영할 브랜치 (기준)', exact: true }).inputValue(), 'refs/heads/main')
   await branch('feature/review').click()
   // Ref badge shares the menu without selecting the graph row on menu-item clicks.
   const badge = graph.locator('.bl-graph-refs .bl-graph-ref-name').filter({ hasText: 'feature/review' }).first()
@@ -207,7 +207,7 @@ export async function checkBranchMenu(app, page, root, accessibility) {
   await page.getByRole('button', { name: 'HEAD 위치로 이동', exact: true }).click()
   await page.locator(`.bl-repository:visible .bl-graph-row[aria-current=true][aria-pressed=true] svg[data-sha="${feature}"]`).waitFor()
   await open('main'); await choose('현재 브랜치와 비교')
-  assert.equal(await page.getByRole('combobox', { name: '반영할 브랜치', exact: true }).inputValue(), feature)
+  assert.equal(await page.getByRole('combobox', { name: '반영할 브랜치 (기준)', exact: true }).inputValue(), feature)
   // Identical nested names remain readable in the narrow sidebar without changing HEAD.
   const longBranch = 'feature/결제/payment-reconciliation-with-external-provider-and-ledger-retry'
   await git.git(cwd, ['branch', longBranch, feature])

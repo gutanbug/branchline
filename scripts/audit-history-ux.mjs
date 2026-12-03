@@ -31,8 +31,8 @@ try {
  console.log('Ref refresh includes external commit:', await graph.getByRole('button', { name: /외부에서 추가된 최신 커밋/ }).count())
  await page.screenshot({ path: path.join(output, '03-before-refresh.png') })
  await page.getByRole('button', { name: '브랜치 비교', exact: true }).click()
- await page.getByRole('combobox', { name: '가져올 브랜치', exact: true }).selectOption('refs/heads/main')
- await page.getByRole('combobox', { name: '반영할 브랜치', exact: true }).selectOption('refs/heads/feature/review')
+ await page.getByRole('combobox', { name: '가져올 브랜치 (비교)', exact: true }).selectOption('refs/heads/main')
+ await page.getByRole('combobox', { name: '반영할 브랜치 (기준)', exact: true }).selectOption('refs/heads/feature/review')
  await page.getByRole('region', { name: '가져올 브랜치 그래프', exact: true }).getByText('이쪽에만 3개', { exact: true }).waitFor()
  await page.screenshot({ path: path.join(output, '04-before-compare.png') })
 } finally { await app?.evaluate(({ app }) => app.exit(0)).catch(() => {}); await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }) }

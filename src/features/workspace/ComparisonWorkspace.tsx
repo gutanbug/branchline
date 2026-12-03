@@ -82,11 +82,12 @@ export function ComparisonWorkspace({ api, repo, tab, busy, active, reviewAfterC
   }
   return <section className="bl-comparison-workspace" aria-label="브랜치 비교 작업">
     <div className="bl-comparison-controls">
-      <SelectField label="가져올 브랜치" value={tab.a} onChange={a => change({ a })} options={options} />
+      <SelectField label="가져올 브랜치" hint="비교" value={tab.a} onChange={a => change({ a })} options={options} />
       <Button aria-label="가져올 브랜치와 반영할 브랜치 교환" onClick={() => change({ a: tab.b, b: tab.a })}>방향 교환 ⇄</Button>
-      <SelectField label="반영할 브랜치" value={tab.b} onChange={b => change({ b })} options={options} />
+      <SelectField label="반영할 브랜치" hint="기준" value={tab.b} onChange={b => change({ b })} options={options} />
       <IconButton icon="refresh" label="비교 새로고침" disabled={busy || !tab.a || !tab.b || !result || result.key !== key} onClick={() => setRetry(value => value + 1)} />
     </div>
+    {tab.a && tab.b && tab.a !== tab.b && <p className="bl-muted bl-comparison-direction">{label(tab.a)}의 변경을 {label(tab.b)}에 반영하는 방향으로 비교합니다. Merge·Rebase는 현재 체크아웃한 브랜치에 적용됩니다.</p>}
     {value && <div className="bl-comparison-actions" role="group" aria-label="브랜치 작업">
       <Button disabled={!!mergeReason} title={mergeReason || `${label(tab.a)} → ${label(tab.b)} Merge`} onClick={() => onAction({ action: 'merge', ref: tab.a, base: value.a })}>현재 브랜치에 Merge…</Button>
       <Button disabled={!!rebaseReason} title={rebaseReason || `현재 브랜치를 ${label(tab.a)} 위로 Rebase`} onClick={() => onAction({ action: 'rebase', ref: tab.a, base: value.a })}>현재 브랜치를 Rebase…</Button>

@@ -34,8 +34,8 @@ export async function checkAuditFixes(app, page, root, accessibility) {
   }
   await page.setViewportSize({ width: 1440, height: 950 })
   await workspace.getByRole('button', { name: '브랜치 비교', exact: true }).click()
-  await workspace.getByRole('combobox', { name: '가져올 브랜치', exact: true }).selectOption('refs/heads/topic')
-  await workspace.getByRole('combobox', { name: '반영할 브랜치', exact: true }).selectOption('refs/heads/main')
+  await workspace.getByRole('combobox', { name: '가져올 브랜치 (비교)', exact: true }).selectOption('refs/heads/topic')
+  await workspace.getByRole('combobox', { name: '반영할 브랜치 (기준)', exact: true }).selectOption('refs/heads/main')
   await workspace.getByRole('region', { name: '가져올 브랜치 그래프', exact: true }).getByText('이쪽에만 1개', { exact: true }).waitFor()
   for (const [button, title, submit] of [['현재 브랜치에 Merge…', 'Merge 검토', 'Merge 실행'], ['현재 브랜치를 Rebase…', 'Rebase 검토', 'Rebase 실행']]) {
     await workspace.getByRole('button', { name: button, exact: true }).press('Enter')

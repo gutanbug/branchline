@@ -111,8 +111,8 @@ try {
   await page.getByRole('button', { name: /^한글 project feature\/test/ }).click()
   assert.equal(await page.getByRole('textbox', { name: '커밋 메시지', exact: true }).inputValue(), '탭에 남길 초안')
   await page.getByRole('button', { name: '브랜치 비교', exact: true }).click()
-  await page.getByRole('combobox', { name: '반영할 브랜치' }).selectOption('refs/heads/main')
-  await page.getByRole('combobox', { name: '가져올 브랜치' }).selectOption('refs/heads/feature/test')
+  await page.getByRole('combobox', { name: '반영할 브랜치 (기준)' }).selectOption('refs/heads/main')
+  await page.getByRole('combobox', { name: '가져올 브랜치 (비교)' }).selectOption('refs/heads/feature/test')
   await page.getByRole('region', { name: '가져올 브랜치 그래프', exact: true }).getByText('이쪽에만 2개', { exact: true }).waitFor()
   await page.getByRole('button', { name: '커밋 그래프', exact: true }).click()
   await page.getByRole('textbox', { name: '커밋 검색' }).fill('no match')
@@ -123,6 +123,14 @@ try {
   await page.getByRole('dialog').getByRole('button', { name: '만들고 체크아웃', exact: true }).click()
   await page.getByRole('dialog').getByText('이름을 입력하세요.', { exact: true }).last().waitFor()
   await page.keyboard.press('Escape'); await page.getByRole('dialog').waitFor({ state: 'hidden' })
+  // Agent toggles use a fixture so this check does not depend on CLIs installed on the machine.
+  await app.evaluate(({ ipcMain }) => {
+    let enabled = false
+    const agents = () => [{ id: 'claude', name: 'Claude Code', enabled, path: '/fixture/claude', version: 'fixture', error: null, quotaSupport: 'unavailable' }]
+    ipcMain.removeHandler('branchline:agents'); ipcMain.removeHandler('branchline:setAgent')
+    ipcMain.handle('branchline:agents', () => ({ ok: true, value: agents() }))
+    ipcMain.handle('branchline:setAgent', (_event, _id, value) => { enabled = value; return { ok: true, value: agents() } })
+  })
   await page.getByRole('button', { name: 'AI Agents', exact: true }).click()
   await page.getByRole('heading', { name: 'Claude Code', exact: true }).waitFor()
   await page.getByRole('button', { name: 'Claude Code 사용하기', exact: true }).click()
